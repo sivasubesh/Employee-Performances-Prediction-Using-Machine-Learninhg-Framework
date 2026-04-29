@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EPP - Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background: #0a0f1e;
+            font-family: 'Inter', sans-serif;
+            color: #f0f4ff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .card {
+            background: #111827;
+            border: 1px solid #1e3a5f;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 420px;
+            padding: 2rem;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        .logo-icon {
+            width: 48px; height: 48px;
+            background: #1d4ed8;
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.4rem;
+            margin: 0 auto 0.75rem;
+        }
+        .logo h1 { font-size: 1.2rem; font-weight: 700; color: #fff; }
+        .logo p  { font-size: 0.82rem; color: #6b7280; margin-top: 2px; }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #1e3a5f;
+            margin-bottom: 1.5rem;
+        }
+        .tab {
+            flex: 1; padding: 0.6rem;
+            background: none; border: none;
+            color: #6b7280; font-family: 'Inter', sans-serif;
+            font-size: 0.88rem; font-weight: 500;
+            cursor: pointer; transition: color 0.2s;
+            position: relative;
+        }
+        .tab.active { color: #fff; }
+        .tab.active::after {
+            content: '';
+            position: absolute; bottom: -1px; left: 0; right: 0;
+            height: 2px; background: #1d4ed8;
+        }
+        .tab.active::after {
+            content: '';
+            position: absolute; bottom: -1px; left: 0; right: 0;
+            height: 2px; background: #1d4ed8;
+        }
+
+        .panel { display: none; }
+        .panel.active { display: block; }
+
+        /* Form */
+        .field { margin-bottom: 1rem; }
+        .field label {
+            display: block;
+            font-size: 0.78rem;
+            color: #9ca3af;
+            margin-bottom: 0.35rem;
+            font-weight: 500;
+        }
+        .field input,
+        .field select {
+            width: 100%;
+            background: rgba(15,23,42,0.95);
+            border: 1px solid rgba(148,163,184,0.16);
+            color: #f8fafc;
+            border-radius: 14px;
+            padding: 0.85rem 1rem;
+            font-size: 0.9rem;
+            font-family: 'Inter', sans-serif;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .field input:focus,
+        .field select:focus { border-color: #38bdf8; box-shadow: 0 0 0 4px rgba(56,189,248,0.12); }
+        .field input::placeholder { color: #374151; }
+        .field select option { background: #111827; }
+
+        .pw-wrap { position: relative; }
+        .pw-wrap input { padding-right: 2.5rem; }
+        .pw-eye {
+            position: absolute; right: 0.8rem; top: 50%;
+            transform: translateY(-50%);
+            background: none; border: none;
+            color: #6b7280; cursor: pointer; font-size: 1rem;
+            padding: 0;
+        }
+        .pw-eye:hover { color: #9ca3af; }
+
+        /* Button */
+        .btn {
+            width: 100%;
+            background: #1d4ed8;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            padding: 0.75rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-top: 0.5rem;
+        }
+        .btn:hover { background: #1e40af; }
+        .btn:disabled { background: #1e3a5f; cursor: not-allowed; }
+
+        /* Alerts */
+        .alert {
+            padding: 0.65rem 0.9rem;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            margin-bottom: 1rem;
+        }
+        .alert-error   { background: rgba(239,68,68,0.1);  border: 1px solid rgba(239,68,68,0.3);  color: #f87171; }
+        .alert-success { background: rgba(29,78,216,0.1);  border: 1px solid rgba(29,78,216,0.3);  color: #93c5fd; }
+
+        /* Demo box */
+        .demo-box {
+            margin-top: 1.25rem;
+            background: #0d1525;
+            border: 1px solid #1e3a5f;
+            border-radius: 10px;
+            padding: 0.9rem;
+        }
+        .demo-title {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #6b7280;
+            margin-bottom: 0.6rem;
+            font-weight: 600;
+        }
+        .demo-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.3rem 0;
+            font-size: 0.8rem;
+            border-bottom: 1px solid #1a2744;
+        }
+        .demo-row:last-child { border-bottom: none; }
+        .demo-name { color: #f0f4ff; font-weight: 500; }
+        .demo-cred { color: #6b7280; font-family: monospace; font-size: 0.75rem; }
+        .use-btn {
+            background: none;
+            border: 1px solid #1e3a5f;
+            color: #93c5fd;
+            font-size: 0.7rem;
+            padding: 2px 8px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .use-btn:hover { background: #1e3a5f; }
+
+        /* Pending state */
+        .pending-box {
+            text-align: center;
+            padding: 1rem 0;
+        }
+        .pending-box h3 { font-size: 1rem; font-weight: 700; color: #93c5fd; }
+        .pending-box p  { font-size: 0.83rem; color: #6b7280; margin-top: 0.4rem; line-height: 1.6; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <!-- Logo -->
+    <div class="logo">
+        <div class="logo-icon">EPP</div>
+        <p>Employee Performance Prediction</p>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+        <button class="tab {% if show_signup %}{% else %}active{% endif %}" id="tab-signin" onclick="switchTab('signin')">Sign In</button>
+        <button class="tab {% if show_signup %}active{% endif %}" id="tab-signup" onclick="switchTab('signup')">Sign Up</button>
+    </div>
+
+    <!-- Sign In Panel -->
+    <div class="panel {% if not show_signup %}active{% endif %}" id="panel-signin">
+        <form method="POST" action="/" onsubmit="return validateSignin()">
+
+            {% if error %}
+            <div class="alert alert-error">{{ error }}</div>
+            {% endif %}
+
+            <div class="field">
+                <label>Email</label>
+                <input type="email" name="email" id="email" placeholder="Enter your email" required autocomplete="email">
+            </div>
+
+            <div class="field">
+                <label>Password</label>
+                <div class="pw-wrap">
+                    <input type="password" name="password" id="si-pwd" placeholder="Enter password" required>
+                    <button type="button" class="pw-eye" onclick="togglePwd('si-pwd', this)">&#128065;</button>
+                </div>
+            </div>
+
+            <button type="submit" class="btn" id="si-btn">Sign In</button>
+        </form>
+
+    </div>
+
+    <!-- Sign Up Panel -->
+    <div class="panel {% if show_signup %}active{% endif %}" id="panel-signup">
+
+        {% if reg_success %}
+        <div class="pending-box">
+            <h3>Registration Successfully Submitted</h3>
+            <button class="btn" style="margin-top:1rem;" onclick="switchTab('signin')">Back to Sign In</button>
+        </div>
+
+        {% else %}
+        <form method="POST" action="/signup" onsubmit="return validateSignup()">
+
+            {% if reg_error %}
+            <div class="alert alert-error">{{ reg_error }}</div>
+            {% endif %}
+
+            <div class="field">
+                <label>Full Name</label>
+                <input type="text" name="full_name" id="signup-full-name" placeholder="e.g. Karthik Rajan" required
+                       pattern="[A-Za-z]+(?: [A-Za-z]+)*" title="Full Name must contain letters only"
+                       value="{{ reg_form.full_name if reg_form else '' }}">
+            </div>
+
+            <div class="field">
+                <label>Email</label>
+                <input type="email" name="email" placeholder="you@company.com" required value="{{ reg_form.email if reg_form else '' }}">
+            </div>
+
+            <div class="field">
+                <label>Department</label>
+                <select name="department" required>
+                    <option value="" disabled {% if not reg_form or not reg_form.get('department') %}selected{% endif %}>Select department</option>
+                    <option value="Engineering" {% if reg_form and reg_form.get('department') == 'Engineering' %}selected{% endif %}>Engineering</option>
+                    <option value="Sales" {% if reg_form and reg_form.get('department') == 'Sales' %}selected{% endif %}>Sales</option>
+                    <option value="HR" {% if reg_form and reg_form.get('department') == 'HR' %}selected{% endif %}>HR</option>
+                    <option value="Finance" {% if reg_form and reg_form.get('department') == 'Finance' %}selected{% endif %}>Finance</option>
+                    <option value="Marketing" {% if reg_form and reg_form.get('department') == 'Marketing' %}selected{% endif %}>Marketing</option>
+                    <option value="Customer Support" {% if reg_form and reg_form.get('department') == 'Customer Support' %}selected{% endif %}>Customer Support</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Password</label>
+                <div class="pw-wrap">
+                    <input type="password" name="password" id="su-pwd" placeholder="Min. 6 characters" required minlength="6">
+                    <button type="button" class="pw-eye" onclick="togglePwd('su-pwd', this)">&#128065;</button>
+                </div>
+            </div>
+
+            <div class="field">
+                <label>Confirm Password</label>
+                <div class="pw-wrap">
+                    <input type="password" name="confirm_password" id="su-cpwd" placeholder="Re-enter password" required>
+                    <button type="button" class="pw-eye" onclick="togglePwd('su-cpwd', this)">&#128065;</button>
+                </div>
+            </div>
+
+            <button type="submit" class="btn" id="su-btn">Submit for Approval</button>
+        </form>
+        {% endif %}
+
+    </div>
+</div>
+
+<script>
+function switchTab(tab) {
+    document.getElementById('panel-signin').className = 'panel' + (tab === 'signin' ? ' active' : '');
+    document.getElementById('panel-signup').className = 'panel' + (tab === 'signup' ? ' active' : '');
+    document.getElementById('tab-signin').className   = 'tab'  + (tab === 'signin' ? ' active' : '');
+    document.getElementById('tab-signup').className   = 'tab'  + (tab === 'signup' ? ' active' : '');
+}
+
+function fill(email, pass) {
+    document.getElementById('email').value = email;
+    document.getElementById('si-pwd').value   = pass;
+}
+
+function togglePwd(id, btn) {
+    var el = document.getElementById(id);
+    el.type = el.type === 'password' ? 'text' : 'password';
+}
+
+function showLoading(btnId) {
+    var btn = document.getElementById(btnId);
+    if (btn) { btn.disabled = true; btn.textContent = 'Signing in...'; }
+}
+
+function validateSignin() {
+    var email = document.getElementById('email').value.trim();
+    if (!email.includes('@')) {
+        alert('Please enter a valid email address.');
+        return false;
+    }
+    showLoading('si-btn');
+    return true;
+}
+
+function validateSignup() {
+    var fullName = document.getElementById('signup-full-name').value.trim();
+    var pwd  = document.getElementById('su-pwd').value;
+    var cpwd = document.getElementById('su-cpwd').value;
+    var namePattern = /^[A-Za-z]+(?: [A-Za-z]+)*$/;
+    if (!namePattern.test(fullName)) { alert('Full Name must contain letters only'); return false; }
+    if (pwd !== cpwd) { alert('Passwords do not match!'); return false; }
+    return true;
+}
+</script>
+</body>
+</html>
